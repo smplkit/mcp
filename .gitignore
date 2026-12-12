@@ -29,8 +29,5 @@ htmlcov/
 .env
 .env.local
 
-# Pulumi
-infra/venv/
-
 # Node (examples)
 node_modules/
