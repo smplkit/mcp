@@ -1,15 +1,14 @@
-<!-- mcp-name: com.smplkit/mcp -->
-
 # smplkit MCP Server
 
-[![smplkit/mcp MCP server](https://glama.ai/mcp/servers/smplkit/mcp/badges/score.svg)](https://glama.ai/mcp/servers/smplkit/mcp)
+An agent-native [Model Context Protocol](https://modelcontextprotocol.io) server that lets an AI
+agent (Claude Code, Claude Desktop, Cursor, …) **operate [smplkit](https://github.com/smplkit)** on
+your behalf, without you leaving the chat.
 
-A hosted, agent-native [Model Context Protocol](https://modelcontextprotocol.io)
-server — the gateway that lets an AI agent (Claude Code, Claude Desktop, Cursor,
-…) **operate the whole [smplkit](https://smplkit.com) platform** on your behalf,
-without you ever leaving the chat.
+smplkit is an open-source, self-hosted suite of application infrastructure: **Config**, **Flags**,
+**Logging**, **Audit** and **Jobs**, with Postgres as the only dependency. This MCP server runs
+alongside a smplkit server that you operate yourself; self-hosting docs are coming soon.
 
-One server, the whole platform:
+One server, the whole suite:
 
 - **Flags** — feature flags with per-environment values and targeting.
 - **Config** — keyed, typed config with per-environment overrides.
@@ -26,30 +25,25 @@ straight from the live state.
 It is a thin, **stateless** HTTP client to the smplkit product APIs — it holds no
 credential of its own.
 
-## Connect once
+## Connect
 
-### 1. Add the server and sign in
+### 1. Point your MCP client at the server
 
-The server lives at **`https://mcp.smplkit.com/api/mcp`**. Point your MCP client
-at that URL — the first time it connects, the client opens your browser for a
-**one-time sign-in** (**Continue with Google or Microsoft**, standard OAuth).
-After that it reconnects and refreshes access on its own; there's no key to mint,
-copy, or rotate.
+Run the server (see [Development](#development)) and point your MCP client at its `/api/mcp`
+endpoint. Authenticate with a smplkit **API key** created in your smplkit console, sent as
+`Authorization: Bearer YOUR_SMPLKIT_API_KEY` (a custom `X-Smplkit-Api-Key` header is also
+accepted). The SDKs read the same key from `SMPLKIT_API_KEY`. In the examples below, replace
+`https://mcp.example.com` with your server's address.
 
-**Claude Code** (CLI):
-
-```bash
-claude mcp add --transport http smplkit https://mcp.smplkit.com/api/mcp
-```
-
-…or in `.mcp.json`:
+**Claude Code** (`.mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "smplkit": {
       "type": "http",
-      "url": "https://mcp.smplkit.com/api/mcp"
+      "url": "https://mcp.example.com/api/mcp",
+      "headers": { "Authorization": "Bearer ${SMPLKIT_API_KEY}" }
     }
   }
 }
@@ -61,44 +55,7 @@ claude mcp add --transport http smplkit https://mcp.smplkit.com/api/mcp
 {
   "mcpServers": {
     "smplkit": {
-      "url": "https://mcp.smplkit.com/api/mcp"
-    }
-  }
-}
-```
-
-**Claude Desktop** (`claude_desktop_config.json`) — Desktop bridges remote
-servers through `mcp-remote`, which opens a browser for the one-time sign-in and
-caches the connection:
-
-```json
-{
-  "mcpServers": {
-    "smplkit": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.smplkit.com/api/mcp"]
-    }
-  }
-}
-```
-
-#### Prefer a static key?
-
-For non-interactive use — CI, scripts, headless clients, or writing code with the
-[smplkit SDKs](https://docs.smplkit.com/products/sdks/python) — skip the browser
-and authenticate with an API key as a bearer token. Sign up at
-**https://smplkit.com** (Google or Microsoft SSO, email-verified instantly),
-create an **API key** in the console, and send it as
-`Authorization: Bearer YOUR_SMPLKIT_API_KEY` (a custom `X-Smplkit-Api-Key` header
-is also accepted). The SDKs read the same key from `SMPLKIT_API_KEY`. For example,
-add a `headers` block to the config above:
-
-```json
-{
-  "mcpServers": {
-    "smplkit": {
-      "type": "http",
-      "url": "https://mcp.smplkit.com/api/mcp",
+      "url": "https://mcp.example.com/api/mcp",
       "headers": { "Authorization": "Bearer ${SMPLKIT_API_KEY}" }
     }
   }
@@ -150,12 +107,11 @@ A few load-bearing behaviors:
 
 The bundled [SKILL.md](SKILL.md) teaches an agent the whole surface.
 
-## The public-internet constraint
+## Reachability of job targets and forwarders
 
-smplkit calls **job targets** and **forwarder destinations** from the cloud, so
-those URLs must be reachable from the public internet — `localhost`/private
-addresses won't fire. To target a local server, point at its deployed URL or
-expose it with a tunnel (`cloudflared tunnel --url http://localhost:PORT` or
+The smplkit server calls **job targets** and **forwarder destinations** from wherever it runs, so
+those URLs must be reachable from that network. To target a service on your laptop, point at its
+deployed URL or expose it with a tunnel (`cloudflared tunnel --url http://localhost:PORT` or
 `ngrok http PORT`) and set a secret auth header.
 
 ## Development
@@ -192,10 +148,9 @@ configurable, mirroring the SDK's `base_domain` pattern:
 the full tool surface against the real product APIs end-to-end — create/set/get/
 delete a flag, set and read a config value, set and list a log level, query
 events, create/test/delete a forwarder, list environments, and the eight Jobs
-tools — then cleans up. These tests require smplkit-internal **admin**
-credentials, so they self-skip unless an admin key is available (`ADMIN_API_KEY`
-env or the `[admin]` profile in `~/.smplkit`) — external contributors can ignore
-them; the unit suite needs no credentials. Run them explicitly:
+tools — then cleans up. These tests need operator-level credentials, so they self-skip unless an
+admin key is available (`ADMIN_API_KEY` env or the `[admin]` profile in
+`~/.smplkit`); the unit suite needs no credentials. Run them explicitly:
 
 ```bash
 pytest -m acceptance
@@ -217,4 +172,11 @@ pytest -m acceptance
 
 ## License
 
-[MIT](LICENSE).
+The MCP server is licensed under the [MIT License](LICENSE). The smplkit servers and console are
+licensed under AGPL-3.0; the SDKs and tools are MIT.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Contributors sign a CLA the first
+time they open a pull request. Please report security issues privately, as described in
+[SECURITY.md](https://github.com/smplkit/.github/blob/main/SECURITY.md).
