@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Smpl Audit tools: the audit event log and its outbound forwarders.
 
 The model expresses intent ("show me the ERROR events from last week", "forward

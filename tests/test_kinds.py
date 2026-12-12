@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Kind inference and schedule resolution."""
 from __future__ import annotations
 

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """OAuth 2.1 resource-server scaffolding (ADR-058).
 
 Covers the settings model, the API-key pass-through verifier, JWT validation,

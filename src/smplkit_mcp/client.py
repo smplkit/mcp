@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Shared per-request HTTP client for the smplkit product APIs.
 
 Every product (flags, config, logging, audit, environments) speaks JSON:API over

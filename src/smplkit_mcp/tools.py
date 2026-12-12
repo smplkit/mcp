@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """The eight Jobs tools, as plain functions over a :class:`JobsClient`.
 
 This is the testable core: kind inference, the ``update_job`` GET-mutate-PUT,

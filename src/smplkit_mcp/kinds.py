@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Job-kind inference.
 
 ADR-057: ``create_job`` infers the job kind and never exposes a ``kind``

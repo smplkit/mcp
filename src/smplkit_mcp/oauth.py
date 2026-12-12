@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """OAuth 2.1 resource-server scaffolding for the smplkit MCP server (ADR-058).
 
 The MCP authorization spec models the MCP server as an OAuth 2.1 **resource

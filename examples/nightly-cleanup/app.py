@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Nightly cleanup endpoint (Flask).
 
 An ordinary HTTP endpoint that purges expired/stale records. smplkit calls it on

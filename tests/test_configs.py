@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Config tool-logic + client tests."""
 from __future__ import annotations
 

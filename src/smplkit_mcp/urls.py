@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Public-URL constraint (ADR-057 §2.5).
 
 smplkit calls the target URL from the cloud, so it must be reachable from the

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Errors and friendly, actionable error mapping.
 
 Every smplkit product API speaks JSON:API errors (``{"errors": [{"status",

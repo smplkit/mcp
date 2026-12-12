@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """JSON:API envelope flattening and full-replace preparation."""
 from __future__ import annotations
 

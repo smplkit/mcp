@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Smpl Environments tools: the deployment targets flags and config vary across.
 
 Environments are the named contexts ("production", "staging", "preview-42") that

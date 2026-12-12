@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Settings resolution."""
 from __future__ import annotations
 

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+
 // Vercel Function — route: POST /api/digest
 //
 // This is just an ordinary serverless HTTP endpoint. smplkit calls it on the

@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Run the server directly: ``python -m smplkit_mcp``.
 
 Convenience runner for local development. Production uses

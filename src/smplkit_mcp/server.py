@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """FastMCP server exposing the smplkit platform as agent tools (ADR-057).
 
 The agent gateway to the whole platform: 29 tools across six capability groups —

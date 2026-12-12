@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Translate JSON:API job/run envelopes into clean, model-facing attributes.
 
 Tools never return raw JSON:API envelopes (ADR-057 §2.3). These helpers flatten

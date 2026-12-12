@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Smpl Config tools: hierarchical configuration with per-environment overrides.
 
 The model expresses intent ("create a config", "set database.host to db-prod in

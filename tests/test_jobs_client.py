@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """JobsClient request building and JSON:API envelope/error handling."""
 from __future__ import annotations
 

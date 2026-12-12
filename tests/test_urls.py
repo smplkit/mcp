@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Public-URL constraint."""
 from __future__ import annotations
 

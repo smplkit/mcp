@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Shared test fixtures.
 
 ``FakeJobsClient`` mimics the JSON:API surface of :class:`JobsClient` with an

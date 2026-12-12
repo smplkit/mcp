@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Tool-logic tests against the in-memory FakeJobsClient."""
 from __future__ import annotations
 

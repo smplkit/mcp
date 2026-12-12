@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Smpl Logging tools: runtime log levels per logger, per environment.
 
 The model expresses intent ("turn on debug logging for sqlalchemy.engine in

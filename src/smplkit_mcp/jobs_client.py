@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Thin HTTP client for the smplkit Jobs API.
 
 Handles the JSON:API request/response envelopes and Bearer auth. One client is

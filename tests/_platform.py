@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Ephemeral-account provisioning for the acceptance suite.
 
 Mirrors the proven smplkit e2e pattern (ADR-028): register a throwaway account

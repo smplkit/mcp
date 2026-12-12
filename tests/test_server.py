@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """FastMCP server wiring: key extraction, error mapping, tools, routes."""
 from __future__ import annotations
 

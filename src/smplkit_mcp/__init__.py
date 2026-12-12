@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """smplkit MCP Server (ADR-057).
 
 A hosted, stateless Model Context Protocol server — the agent gateway to the

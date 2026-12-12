@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """End-to-end acceptance: all eight tools against a real Jobs service.
 
 Provisions a throwaway verified account, drives the full tool surface end-to-end

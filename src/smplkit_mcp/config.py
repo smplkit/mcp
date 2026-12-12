@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Runtime configuration for the smplkit MCP server.
 
 The server is a thin HTTP client to each smplkit product API. The only thing it

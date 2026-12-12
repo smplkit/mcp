@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """ASGI entrypoint for uvicorn.
 
 Run with: ``uvicorn smplkit_mcp.app:app --host 0.0.0.0 --port 8000``

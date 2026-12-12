@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+
 """Smpl Flags tools: feature flags with per-environment targeting.
 
 The model expresses intent ("create a boolean flag", "turn flag X on in prod",
