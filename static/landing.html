@@ -269,12 +269,12 @@ footer { border-top: 1px solid var(--border); padding: 2rem 0 2.5rem; }
   <div class="wrap">
     <div class="eyebrow">Connect in 30 seconds</div>
     <h2>Point your MCP client at one URL</h2>
-    <p class="section-sub">Add the server URL to your MCP client and sign in once in the browser — Google or Microsoft SSO. No key to mint, copy, or rotate. The agent connects over streamable HTTP; no install, no local process.</p>
+    <p class="section-sub">Add the server URL and a smplkit API key to your MCP client. The agent connects over streamable HTTP; no install, no local process.</p>
 
     <div class="connect-key">
       <div class="ck-text">
-        <b>Sign in once — no API key to paste.</b>
-        <p>On the first connection your client opens a browser for a one-time SSO sign-in (<b style="color:var(--fg-muted)">Google or Microsoft</b>) — standard OAuth. After that it reconnects and refreshes access on its own; you're not prompted again unless you disconnect.</p>
+        <b>Authenticate with an API key.</b>
+        <p>Create one in the smplkit console and send it as <code>Authorization: Bearer YOUR_SMPLKIT_API_KEY</code> (a custom <code>X-Smplkit-Api-Key</code> header also works). The <a href="https://docs.smplkit.com/products/sdks/python">smplkit SDKs</a> read the same key from <code>SMPLKIT_API_KEY</code>.</p>
       </div>
     </div>
 
@@ -283,7 +283,6 @@ footer { border-top: 1px solid var(--border); padding: 2rem 0 2.5rem; }
       <button class="copy-btn" type="button">Copy</button>
       <pre><code>https://mcp.smplkit.com/api/mcp</code></pre>
     </div>
-    <p class="panel-note">Your client handles authentication for you: the first connection opens a browser to sign in, then it refreshes access in the background — no token to manage.</p>
 
     <div class="tabs" role="tablist" style="margin-top:1.75rem">
       <button class="tab active" data-tab="cc" role="tab">Claude Code</button>
@@ -296,7 +295,7 @@ footer { border-top: 1px solid var(--border); padding: 2rem 0 2.5rem; }
       <div class="code-label">CLI</div>
       <div class="codeblock">
         <button class="copy-btn" type="button">Copy</button>
-        <pre><code><span class="tok-cmd">claude</span> mcp add --transport http smplkit https://mcp.smplkit.com/api/mcp</code></pre>
+        <pre><code><span class="tok-cmd">claude</span> mcp add --transport http smplkit https://mcp.smplkit.com/api/mcp --header <span class="tok-str">"Authorization: Bearer YOUR_SMPLKIT_API_KEY"</span></code></pre>
       </div>
       <div class="code-label">…or in <code>.mcp.json</code></div>
       <div class="codeblock">
@@ -305,12 +304,12 @@ footer { border-top: 1px solid var(--border); padding: 2rem 0 2.5rem; }
   <span class="tok-key">"mcpServers"</span>: {
     <span class="tok-key">"smplkit"</span>: {
       <span class="tok-key">"type"</span>: <span class="tok-str">"http"</span>,
-      <span class="tok-key">"url"</span>: <span class="tok-str">"https://mcp.smplkit.com/api/mcp"</span>
+      <span class="tok-key">"url"</span>: <span class="tok-str">"https://mcp.smplkit.com/api/mcp"</span>,
+      <span class="tok-key">"headers"</span>: { <span class="tok-key">"Authorization"</span>: <span class="tok-str">"Bearer YOUR_SMPLKIT_API_KEY"</span> }
     }
   }
 }</code></pre>
       </div>
-      <p class="panel-note">On first use Claude Code opens your browser to sign in, then remembers the connection.</p>
     </div>
 
     <!-- Cursor -->
@@ -321,12 +320,12 @@ footer { border-top: 1px solid var(--border); padding: 2rem 0 2.5rem; }
         <pre><code>{
   <span class="tok-key">"mcpServers"</span>: {
     <span class="tok-key">"smplkit"</span>: {
-      <span class="tok-key">"url"</span>: <span class="tok-str">"https://mcp.smplkit.com/api/mcp"</span>
+      <span class="tok-key">"url"</span>: <span class="tok-str">"https://mcp.smplkit.com/api/mcp"</span>,
+      <span class="tok-key">"headers"</span>: { <span class="tok-key">"Authorization"</span>: <span class="tok-str">"Bearer YOUR_SMPLKIT_API_KEY"</span> }
     }
   }
 }</code></pre>
       </div>
-      <p class="panel-note">Cursor prompts you to sign in the first time you use the server.</p>
     </div>
 
     <!-- Claude Desktop -->
@@ -338,19 +337,14 @@ footer { border-top: 1px solid var(--border); padding: 2rem 0 2.5rem; }
   <span class="tok-key">"mcpServers"</span>: {
     <span class="tok-key">"smplkit"</span>: {
       <span class="tok-key">"command"</span>: <span class="tok-str">"npx"</span>,
-      <span class="tok-key">"args"</span>: [<span class="tok-str">"-y"</span>, <span class="tok-str">"mcp-remote"</span>, <span class="tok-str">"https://mcp.smplkit.com/api/mcp"</span>]
+      <span class="tok-key">"args"</span>: [<span class="tok-str">"-y"</span>, <span class="tok-str">"mcp-remote"</span>, <span class="tok-str">"https://mcp.smplkit.com/api/mcp"</span>, <span class="tok-str">"--header"</span>, <span class="tok-str">"Authorization:Bearer YOUR_SMPLKIT_API_KEY"</span>]
     }
   }
 }</code></pre>
       </div>
-      <p class="panel-note">Desktop bridges remote servers through <code>mcp-remote</code>, which opens a browser for the one-time sign-in and caches the connection.</p>
+      <p class="panel-note">Desktop bridges remote servers through <code>mcp-remote</code>.</p>
     </div>
 
-    <div class="alt-auth">
-      <h3>Prefer a static key?</h3>
-      <p>For non-interactive use — CI, scripts, or writing code with the <a href="https://docs.smplkit.com/products/sdks/python">smplkit SDKs</a> — skip the browser and authenticate with an API key as a bearer token: add <code>Authorization: Bearer YOUR_SMPLKIT_API_KEY</code> to the server config (a custom <code>X-Smplkit-Api-Key</code> header also works). The SDKs read the same key from <code>SMPLKIT_API_KEY</code>.</p>
-      <a class="btn-key" href="https://app.smplkit.com">Create an API key →</a>
-    </div>
   </div>
 </section>
 
@@ -422,7 +416,7 @@ footer { border-top: 1px solid var(--border); padding: 2rem 0 2.5rem; }
       </div>
       <div class="item">
         <span class="glyph">⛨</span>
-        <p>The server is <b>stateless</b> and holds <b>no credentials</b>. Whether you connect with OAuth or an API key, nothing is persisted or logged — tokens are validated and used per request only.</p>
+        <p>The server is <b>stateless</b> and holds <b>no credentials</b>. Your API key is used for the request it came with and is never persisted or logged.</p>
       </div>
     </div>
   </div>

@@ -28,7 +28,7 @@ from fastmcp.server.dependencies import get_http_headers
 from starlette.requests import Request
 from starlette.responses import JSONResponse, PlainTextResponse
 
-from . import audit, configs, environments, flags, loggers, oauth, tools
+from . import audit, configs, environments, flags, loggers, tools
 from .audit import AuditClient
 from .config import load_settings
 from .configs import ConfigClient
@@ -46,12 +46,6 @@ from .urls import NonPublicTargetError
 
 APP_VERSION = os.environ.get("APP_VERSION", "dev")
 SETTINGS = load_settings()
-
-# OAuth resource-server provider (ADR-058). None unless an authorization server is
-# configured via MCP_OAUTH_* env, in which case FastMCP serves Protected Resource
-# Metadata, the 401/WWW-Authenticate challenge, and token validation. Disabled by
-# default, so the live server keeps the API-key pass-through unchanged.
-AUTH_PROVIDER = oauth.build_auth_provider(oauth.SETTINGS)
 
 # ``set_flag.value`` uses a non-None sentinel default (flags.UNSET) so the model
 # can set a flag's per-environment default to JSON ``null`` (distinct from "leave
@@ -100,9 +94,6 @@ mcp: FastMCP = FastMCP(
     # Mask unexpected internal exceptions; user-facing detail is raised as a
     # ToolError (which bypasses masking). Keeps internals — and the key — unleaked.
     mask_error_details=True,
-    # None in the default (API-key-only) deployment; an OAuth resource-server
-    # provider when MCP_OAUTH_* is configured (ADR-058).
-    auth=AUTH_PROVIDER,
 )
 
 
@@ -129,26 +120,17 @@ def extract_api_key(headers: dict[str, str]) -> str:
 
 
 def _resolve_credential() -> str:
-    """Resolve the per-request credential to forward to the product APIs.
+    """Return the caller's API key, which is forwarded to the product APIs.
 
-    Extracts the inbound bearer (surfacing absence as a ToolError). In OAuth mode
-    a validated WorkOS token is exchanged for a short-lived app session JWT — the
-    credential the product APIs accept — while a smplkit API key forwards
-    unchanged (ADR-058 §2.4).
+    A missing key surfaces as a ToolError.
     """
     # include_all=True because FastMCP 3.x strips Authorization from
     # get_http_headers() by default.
     headers = get_http_headers(include_all=True)
     try:
-        token = extract_api_key(headers)
+        return extract_api_key(headers)
     except MissingApiKeyError as exc:
         raise ToolError(str(exc)) from exc
-    if oauth.SETTINGS.enabled and not oauth.looks_like_api_key(token):
-        try:
-            token = oauth.exchange_for_app_token(token)
-        except oauth.TokenExchangeError as exc:
-            raise ToolError(str(exc)) from exc
-    return token
 
 
 def _client() -> JobsClient:

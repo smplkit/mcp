@@ -161,8 +161,7 @@ pytest -m acceptance
 
 - **Stateless** Python service built on [FastMCP](https://gofastmcp.com): it holds
   no database and no platform credential of its own.
-- Auth is **per request** — whether the caller signs in with OAuth or sends an API
-  key, the credential is validated and used per request to reach each product API,
+- Auth is **per request** — the caller's API key is forwarded to each product API,
   and is never cached or logged.
 - One thin JSON:API HTTP client per product (flags, config, logging, audit,
   environments), each pointed at its own configurable base host.

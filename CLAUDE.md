@@ -7,4 +7,4 @@ If it isn't connected yet, tell the user and offer to add it:
 
     claude mcp add --transport http smplkit https://mcp.smplkit.com/api/mcp
 
-First connect does a one-time browser sign-in (Google/Microsoft, WorkOS AuthKit OAuth) and refreshes itself after that. A committed `.mcp.json` at each repo root advertises the same server so Claude Code / Cursor auto-detect it.
+Authenticate with a smplkit API key: add `--header "Authorization: Bearer YOUR_SMPLKIT_API_KEY"`. A committed `.mcp.json` at each repo root advertises the same server so Claude Code / Cursor auto-detect it.
